@@ -1,0 +1,42 @@
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+.ambient-backdrop__glow {
+  position: absolute;
+  width: 100vmax;
+  height: 100vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+.ambient-backdrop__glow--one {
+  top: -65vmax;
+  left: -48vmax;
+  background: radial-gradient(circle, rgba(151, 110, 75, .32), transparent 62%);
+  animation: ambient-drift-one 20s ease-in-out infinite alternate;
+}
+.ambient-backdrop__glow--two {
+  bottom: -70vmax;
+  right: -48vmax;
+  background: radial-gradient(circle, rgba(194, 168, 143, .25), transparent 62%);
+  animation: ambient-drift-two 25s ease-in-out infinite alternate;
+}
+.ambient-backdrop__texture {
+  position: absolute;
+  inset: 0;
+  opacity: .035;
+  background: repeating-linear-gradient(45deg, #c2a88f 0 1px, transparent 1px 5px);
+}
+@keyframes ambient-drift-one {
+  to { transform: translate(22vw, 25vh) scale(1.2); }
+}
+@keyframes ambient-drift-two {
+  to { transform: translate(-22vw, -25vh) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-backdrop__glow { animation: none; }
+}
