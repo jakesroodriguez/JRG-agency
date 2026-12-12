@@ -28,8 +28,6 @@
   .process-mobile-controls button { flex:1; min-height:44px; border:1px solid #ffffff25; background:#1b1b1a; border-radius:18px; color:#e1e0cc; }
   .process-mobile-controls button[aria-pressed=true] { background:#dedbc8; color:#111; }
   .process-unselected { display:none; }
-  .mobile-dock { transition:transform .25s ease, opacity .25s ease; }
-  .mobile-dock.dock-hidden:not(:focus-within) { transform:translate(-50%, 130%); opacity:0; }
   .prisma-scope .nfc-copy dl { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
   .prisma-scope .nfc-copy dl div { flex-direction:column; gap:3px; }
 }
