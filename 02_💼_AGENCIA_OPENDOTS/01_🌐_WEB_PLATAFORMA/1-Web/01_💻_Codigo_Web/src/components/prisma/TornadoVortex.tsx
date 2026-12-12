@@ -294,7 +294,7 @@ function createVortex(
     powerPreference: "high-performance",
   });
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
   renderer.toneMapping = THREE.ReinhardToneMapping;
   renderer.toneMappingExposure = 1.25;
 
@@ -1027,6 +1027,7 @@ function createVortex(
       return;
     }
     frame = requestAnimationFrame(step);
+    if (now - lastTime < 30) return;
     const cfg = cfgRef.current;
     const dt = Math.min((now - lastTime) / 1000, 0.04);
     lastTime = now;

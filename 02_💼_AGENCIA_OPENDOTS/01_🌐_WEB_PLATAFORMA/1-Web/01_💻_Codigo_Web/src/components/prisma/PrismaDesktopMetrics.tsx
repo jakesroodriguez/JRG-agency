@@ -13,8 +13,11 @@ import {
 } from "lucide-react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
 import TiltCard from "./TiltCard";
-import PredictiveArc from "./PredictiveArc";
+
 import sounds from "./soundEffects";
+
+import DeferredEffect from "./DeferredEffect";
+const PredictiveArc = React.lazy(() => import("./PredictiveArc"));
 
 export const PrismaDesktopMetrics: React.FC = () => {
   const line1Segments: TextSegment[] = [
@@ -70,14 +73,14 @@ export const PrismaDesktopMetrics: React.FC = () => {
     <section className="bg-black py-28 md:py-40 px-4 md:px-8 relative select-none overflow-hidden" id="metrics">
       {/* Dynamic Predictive Arc Mathematical Wave Shader Background */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-25 overflow-hidden">
-        <PredictiveArc
+        <DeferredEffect><PredictiveArc
           background="transparent"
           baseColor="#0D0D0E"
           accentColor="#C2A88F"
           highlight="#DEDBC8"
           density={65}
           speed={35}
-        />
+        /></DeferredEffect>
         {/* Soft edge gradients */}
         <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black pointer-events-none" />
       </div>

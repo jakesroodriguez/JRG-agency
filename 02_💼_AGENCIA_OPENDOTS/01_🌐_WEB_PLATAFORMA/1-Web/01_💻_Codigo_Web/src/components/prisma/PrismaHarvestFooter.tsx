@@ -25,7 +25,7 @@ export const PrismaHarvestFooter: React.FC = () => {
           <div className="flex items-center gap-3 flex-wrap">
             <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-[#C2A88F]/40 shadow-sm shrink-0">
               <img
-                src="/logoJRG.png"
+                src="/images/mark.webp"
                 alt="JRG Agency"
                 className="w-full h-full object-cover"
               />

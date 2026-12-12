@@ -14,8 +14,7 @@ export default defineConfig({
           "vendor-react": ["react", "react-dom", "react-router-dom"],
           "vendor-motion": ["framer-motion", "gsap", "lenis"],
           "vendor-icons": ["lucide-react", "react-icons"],
-          "three-core": ["three"],
-          "three-addons": ["three-stdlib", "@react-three/fiber", "@react-three/drei"]
+          "three-core": ["three"]
         }
       }
     },

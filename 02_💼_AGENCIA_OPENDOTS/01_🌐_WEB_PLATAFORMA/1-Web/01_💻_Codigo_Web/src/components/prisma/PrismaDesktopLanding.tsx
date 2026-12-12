@@ -1,5 +1,5 @@
 import React from "react";
-import PrismaDesktopPreloader from "./PrismaDesktopPreloader";
+import { MotionConfig } from "framer-motion";
 import PrismaDesktopHero from "./PrismaDesktopHero";
 import PrismaDesktopAbout from "./PrismaDesktopAbout";
 import PrismaDesktopFeatures from "./PrismaDesktopFeatures";
@@ -51,8 +51,6 @@ const LandingContent: React.FC = () => {
 
   return (
     <div className="prisma-scope min-h-screen bg-black text-[#E1E0CC] selection:bg-[#DEDBC8] selection:text-black relative pb-28 sm:pb-36">
-      {/* 00. PRELOADER */}
-      <PrismaDesktopPreloader />
       <VideoVisibility />
 
       {/* LUXURY INTERACTIVE MICRO-INTERACTIONS */}
@@ -70,7 +68,7 @@ const LandingContent: React.FC = () => {
 export const PrismaDesktopLanding: React.FC = () => {
   return (
     <LandingConfigProvider>
-      <LandingContent />
+      <MotionConfig reducedMotion="user"><LandingContent /></MotionConfig>
     </LandingConfigProvider>
   );
 };

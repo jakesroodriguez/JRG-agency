@@ -1,3 +1,4 @@
+import { useInView } from "framer-motion";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 const DITHER_INDEX: Record<string, number> = {
@@ -180,7 +181,7 @@ export default function DitherReveal(props: DitherRevealProps) {
   } = props;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const inViewRef = useRef(true);
+  const near = useInView(containerRef, { once: true, margin: "240px" });
 
   const speed = wave ? clamp(waveSpeed, 1, 100, DEFAULTS.waveSpeed) / 100 : 0;
   const currentSettings = {
@@ -208,7 +209,7 @@ export default function DitherReveal(props: DitherRevealProps) {
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !near || !matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
     // Dynamically mount canvas
     const canvas = document.createElement("canvas");
@@ -217,6 +218,7 @@ export default function DitherReveal(props: DitherRevealProps) {
     canvas.style.width = "100%";
     canvas.style.height = "100%";
     canvas.style.display = "block";
+    canvas.style.opacity = "0";
     canvas.style.pointerEvents = "auto";
     container.appendChild(canvas);
 
@@ -356,8 +358,7 @@ export default function DitherReveal(props: DitherRevealProps) {
     container.addEventListener("pointerleave", onLeave);
 
     function resize() {
-      const isMobile = window.innerWidth < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1);
       canvas.width = Math.max(1, Math.floor(container!.clientWidth * dpr));
       canvas.height = Math.max(1, Math.floor(container!.clientHeight * dpr));
       gl!.viewport(0, 0, canvas.width, canvas.height);
@@ -367,19 +368,22 @@ export default function DitherReveal(props: DitherRevealProps) {
     ro.observe(container);
 
     const io = new IntersectionObserver(
-      ([entry]) => (inViewRef.current = entry.isIntersecting),
+      ([entry]) => {
+        cancelAnimationFrame(raf);
+        if (entry.isIntersecting) raf = requestAnimationFrame(render);
+      },
       { threshold: 0.01 }
     );
     io.observe(container);
 
     const start = performance.now();
     let raf = 0;
-    function render() {
+    let last = -Infinity;
+    function render(now: number) {
       raf = requestAnimationFrame(render);
       const L = liveRef.current;
-      if (!inViewRef.current) return;
-
-      const now = performance.now();
+      if (now - last < 31 || !img.naturalWidth) return;
+      last = now;
       mouse.active += (mouse.target - mouse.active) * 0.08;
 
       gl!.uniform1f(uTime, (now - start) / 1000);
@@ -403,8 +407,8 @@ export default function DitherReveal(props: DitherRevealProps) {
       gl!.uniform1f(uFit, L.fit);
       gl!.uniform1f(uFocusY, L.focusY);
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+      if (canvas.style.opacity === "0") canvas.style.opacity = "1";
     }
-    render();
 
     return () => {
       cancelAnimationFrame(raf);
@@ -422,7 +426,7 @@ export default function DitherReveal(props: DitherRevealProps) {
         container.removeChild(canvas);
       }
     };
-  }, [imgUrl]);
+  }, [imgUrl, near]);
 
   return (
     <div
@@ -436,6 +440,7 @@ export default function DitherReveal(props: DitherRevealProps) {
         ...style,
       }}
     >
+      <img src={imgUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
       {children}
     </div>
   );

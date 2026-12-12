@@ -17,7 +17,7 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
   const active = pathname === "/contacto" ? 3 : pathname !== "/" ? 1 : hash === "#portfolio" ? 2 : 0;
   useEffect(() => {
     const element = glass.current;
-    if (!element || !CSS.supports("backdrop-filter", "url(#test)")) return;
+    if (!element || matchMedia("(pointer: coarse)").matches || !CSS.supports("backdrop-filter", "url(#test)")) return;
     const resize = () => {
       const {width,height} = element.getBoundingClientRect();
       if (!width || !height) return;
@@ -85,7 +85,7 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
           <Link to="/contacto" className={`dock-tab ${!open && active===3 ? "is-active" : ""}`} onClick={() => setOpen(false)} aria-current={!open && active===3 ? "page" : undefined}><MessageCircle/><span>Contacto</span></Link>
         </div>
       </div>
-      <div className="dock-desktop pointer-events-auto inline-flex items-center gap-1 sm:gap-2 p-1.5 pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 rounded-full bg-zinc-950/85 hover:bg-black border border-white/15 hover:border-[#C2A88F]/50 backdrop-blur-2xl transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]">
+      <div className="dock-desktop pointer-events-auto inline-flex items-center gap-1 sm:gap-2 p-1.5 pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 rounded-full bg-zinc-950/85 hover:bg-black border border-white/15 hover:border-[#C2A88F]/50 backdrop-blur-md transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]">
         {/* Brand Home Link */}
         <Link
           to="/"
@@ -94,7 +94,7 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
         >
           <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden border border-[#C2A88F]/50 shadow-[0_0_10px_rgba(194,168,143,0.35)] shrink-0 group-hover:scale-105 transition-transform">
             <img
-              src="/logoJRG.png"
+              src="/images/mark.webp"
               alt="Logo JRG Agency"
               className="w-full h-full object-cover"
             />

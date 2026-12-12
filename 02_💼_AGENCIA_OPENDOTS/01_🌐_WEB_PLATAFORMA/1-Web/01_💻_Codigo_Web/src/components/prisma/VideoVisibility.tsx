@@ -7,13 +7,13 @@ export default function VideoVisibility() {
     const update = () => {
       for (const v of active) {
         if (document.hidden || motion.matches) v.pause();
-        else void v.play().catch(() => {});
+        else if (v.paused) void v.play().catch(() => {});
       }
     };
     const observer = new IntersectionObserver(entries => {
       for (const e of entries) {
         const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) active.add(v);
+        if (e.isIntersecting && e.intersectionRatio >= .05) active.add(v);
         else { active.delete(v); v.pause(); }
       }
       update();

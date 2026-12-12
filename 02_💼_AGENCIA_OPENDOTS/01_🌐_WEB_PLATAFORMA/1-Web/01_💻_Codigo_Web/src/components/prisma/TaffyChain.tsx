@@ -571,7 +571,7 @@ export function TaffyChain({
       const cssH = Math.max(1, host!.clientHeight);
       cssPxW = cssW;
       cssPxH = cssH;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let dpr = Math.min(window.devicePixelRatio || 1, 1);
 
       const budget = 2_300_000;
       if (cssW * cssH * dpr * dpr > budget) {

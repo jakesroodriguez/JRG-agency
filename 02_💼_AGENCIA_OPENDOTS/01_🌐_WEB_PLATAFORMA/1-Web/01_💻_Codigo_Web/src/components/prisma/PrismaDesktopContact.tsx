@@ -113,7 +113,7 @@ export const PrismaDesktopContact: React.FC = () => {
               <div className="absolute -inset-1.5 bg-gradient-to-r from-[#DEDBC8] to-[#C2A88F] rounded-full blur-md opacity-25 group-hover:opacity-50 transition duration-500" />
               <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#C2A88F]/50 shadow-[0_0_20px_rgba(194,168,143,0.3)] bg-black/80 backdrop-blur-md p-1 flex items-center justify-center">
                 <img
-                  src="/logoJRG.png"
+                  src="/images/mark.webp"
                   alt="JRG Agency"
                   className="w-full h-full object-cover rounded-full"
                 />

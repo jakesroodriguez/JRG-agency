@@ -21,22 +21,22 @@ export const PrismaDesktopHero: React.FC<PrismaDesktopHeroProps> = ({
   };
 
   return (
-    <section className="h-screen w-full p-4 md:p-6 bg-black relative box-border select-none" id="hero">
+    <section className="h-svh w-full p-4 md:p-6 bg-black relative box-border select-none" id="hero">
       <div className="relative w-full h-full rounded-2xl md:rounded-[2rem] overflow-hidden bg-black border border-white/5 shadow-2xl">
         {/* Background video - with dynamic brightness and contrast */}
         <video
-          autoPlay
+          poster="/images/intro-poster.webp"
           loop
           muted
           playsInline
-          preload="auto"
+          preload="none"
           className="absolute inset-0 w-full h-full object-cover z-0 transition-all duration-300"
           style={{
             filter: `brightness(${hero.videoBrightness}) contrast(${hero.videoContrast})`,
           }}
         >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4" type="video/mp4" />
+          <source media="(max-aspect-ratio: 4/5)" src="/videos/intro-compact.mp4" type="video/mp4" />
+          <source src="/videos/intro-wide.mp4" type="video/mp4" />
         </video>
 
         {/* Cinematic gradient overlay with dynamic opacity */}

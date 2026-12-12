@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 
 export interface TextSegment {
   text: string;
@@ -20,7 +20,7 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
   as = "div",
 }) => {
   const containerRef = useRef<HTMLHeadingElement & HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-80px" });
+  const isInView = useInView(containerRef, { once: true, margin: "0px 0px -24px 0px" });
   const Tag = as;
 
   // Flatten all words across segments while preserving their corresponding className
@@ -55,18 +55,12 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
           key={item.index}
           className={`inline-flex mr-[0.28em] last:mr-0 ${item.className}`}
         >
-          <motion.span
-            initial={{ y: 20, opacity: 0 }}
-            animate={isInView ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
-            transition={{
-              duration: 0.65,
-              delay: delay + item.index * 0.08,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="inline-block"
+          <span
+            className={isInView ? "word-reveal inline-block" : "word-pending inline-block"}
+            style={{ animationDelay: `${Math.min(delay, 0.1) + Math.min(item.index, 8) * 0.025}s` }}
           >
             {item.word}
-          </motion.span>
+          </span>
         </span>
       ))}
     </Tag>

@@ -1,26 +1,9 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
 import DitherReveal from "./DitherReveal";
-import { getDisplacementFilter } from "./liquidGlass";
 import "./AboutGlass.css";
 
 export const PrismaDesktopAbout: React.FC = () => {
-  const glassRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const glass = glassRef.current;
-    if (!glass || !CSS.supports("backdrop-filter", "url(#test)")) return;
-    const update = () => {
-      const {width, height} = glass.getBoundingClientRect();
-      if (!width || !height) return;
-      const filter = getDisplacementFilter({width:Math.round(width),height:Math.round(height),
-        radius:Math.min(32, Math.round(width/10)),depth:10,strength:48,chromaticAberration:2});
-      glass.style.backdropFilter = `url("${filter}") brightness(1.1) saturate(1.5)`;
-    };
-    const observer = new ResizeObserver(update);
-    observer.observe(glass);
-    return () => observer.disconnect();
-  }, []);
-
   const headingSegments: TextSegment[] = [
     {
       text: "Soy",
@@ -48,7 +31,7 @@ export const PrismaDesktopAbout: React.FC = () => {
       {/* Interactive Dither Reveal Founder Portrait Background */}
       <div className="absolute inset-0 z-0 pointer-events-auto">
         <DitherReveal
-          image="/images/jakes_editorial_portrait.png"
+          image="/images/founder.webp"
           fit="cover"
           focusY={50}
           ditherStyle="bayer8"
@@ -58,7 +41,7 @@ export const PrismaDesktopAbout: React.FC = () => {
           wave={true}
           waveSpeed={40}
           waveDensity={14}
-          className="w-full h-full opacity-95"
+          className="portrait-layer w-full h-full opacity-95"
         />
         {/* Soft edge gradients to seamlessly blend with top and bottom */}
         <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black to-transparent pointer-events-none z-[1]" />
@@ -67,7 +50,7 @@ export const PrismaDesktopAbout: React.FC = () => {
 
       {/* Liquid Glass Main Window */}
       <div className="about-glass max-w-5xl mx-auto text-center relative z-10">
-        <div ref={glassRef} className="about-glass-filter" aria-hidden="true" />
+        <div className="about-glass-filter" aria-hidden="true" />
         {/* Subtle radial ambient glow inside card */}
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-white/[0.03] rounded-full blur-3xl pointer-events-none" />
 
@@ -78,7 +61,7 @@ export const PrismaDesktopAbout: React.FC = () => {
               <div className="absolute -inset-1.5 bg-gradient-to-r from-[#DEDBC8] to-[#C2A88F] rounded-full blur-md opacity-25 group-hover:opacity-50 transition duration-500" />
               <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-[#C2A88F]/40 shadow-2xl bg-black/60 backdrop-blur-md p-1 flex items-center justify-center">
                 <img
-                  src="/logoJRG.png"
+                  src="/images/mark.webp"
                   alt="JRG Agency"
                   className="w-full h-full object-cover rounded-full"
                 />

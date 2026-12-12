@@ -46,12 +46,13 @@
     <meta name="twitter:image:alt" content="JRG Agency - Agencia de Inteligencia Artificial, Automatizaciones y Desarrollo Web" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/logoJRG.png?v=3" />
-    <link rel="apple-touch-icon" href="/logoJRG.png?v=3" />
+    <link rel="preload" as="image" href="/images/intro-poster.webp" fetchpriority="high" />
+    <link rel="icon" type="image/png" href="/images/icon.png" />
+    <link rel="apple-touch-icon" href="/images/icon.png" />
 
         <!-- Preload DaVinci Display Fonts -->
-    <link rel="preload" href="/fonts/estrella-early.otf" as="font" type="font/otf" crossorigin />
-    <link rel="preload" href="/fonts/Alata-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/estrella-early.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Alata-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Resource Hints & DNS Prefetch -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
@@ -71,13 +72,6 @@
     <!-- Google Chrome Speculation Rules API for Instant Page Navigations -->
     <script type="speculationrules">
     {
-      "prerender": [
-        {
-          "source": "list",
-          "urls": ["/myworks", "/contacto", "/play", "/automatizaciones-ia", "/chatbots-ia", "/desarrollo-web"],
-          "eagerness": "moderate"
-        }
-      ],
       "prefetch": [
         {
           "source": "document",

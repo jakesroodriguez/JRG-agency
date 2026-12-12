@@ -3,7 +3,10 @@ import { motion } from "framer-motion";
 import { GitBranch, Compass, Palette, Code2, Rocket, ArrowRight, Check } from "lucide-react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
 import TiltCard from "./TiltCard";
-import TaffyChain from "./TaffyChain";
+
+
+import DeferredEffect from "./DeferredEffect";
+const TaffyChain = React.lazy(() => import("./TaffyChain"));
 
 export const PrismaDesktopProcess: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
@@ -72,7 +75,7 @@ export const PrismaDesktopProcess: React.FC = () => {
 
       {/* 3D Full-Screen Metallic Chain Background (Desktop only) */}
       <div className="hidden md:block absolute inset-0 z-0 overflow-hidden">
-        <TaffyChain
+        <DeferredEffect><TaffyChain
           speed={30}
           sway={80}
           colors={["#DEDBC8", "#C2A88F", "#9E7E63", "#F5F2E4", "#212121"]}
@@ -82,7 +85,7 @@ export const PrismaDesktopProcess: React.FC = () => {
             linkThickness: 38,
           }}
           className="w-full h-full"
-        />
+        /></DeferredEffect>
       </div>
 
       {/* Gentle top gradient: softly blends from black to chain without an abrupt cut */}

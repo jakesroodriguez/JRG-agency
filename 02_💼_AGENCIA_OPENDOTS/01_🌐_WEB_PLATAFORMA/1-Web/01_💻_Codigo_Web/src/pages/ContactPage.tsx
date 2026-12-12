@@ -111,7 +111,7 @@ export const ContactPage: React.FC = () => {
       <header className="fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-40 w-full max-w-6xl px-4 pointer-events-none">
         <div className="pointer-events-auto flex items-center justify-between py-2 px-4 rounded-full bg-black/70 border border-white/10 backdrop-blur-xl shadow-lg">
           <Link to="/" className="flex items-center gap-2 group" title="Volver a la Home">
-            <img src="/logoJRG.png" alt="Logo JRG Agency" className="w-6 h-6 rounded-full border border-[#C2A88F]/50 group-hover:scale-105 transition-transform" />
+            <img src="/images/mark.webp" alt="Logo JRG Agency" className="w-6 h-6 rounded-full border border-[#C2A88F]/50 group-hover:scale-105 transition-transform" />
             <span className="font-alata text-xs font-bold tracking-wider text-white">
               JRG <span className="text-[#C2A88F] font-normal">AGENCY</span>
             </span>

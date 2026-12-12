@@ -4,14 +4,16 @@ import { motion, useInView } from "framer-motion";
 import { Check, ArrowRight, Sparkles, Layers, Cpu, Compass } from "lucide-react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
 import TiltCard from "./TiltCard";
-import TornadoVortex from "./TornadoVortex";
-import ToonFireball from "./ToonFireball";
 import sounds from "./soundEffects";
+
+import DeferredEffect from "./DeferredEffect";
+const TornadoVortex = React.lazy(() => import("./TornadoVortex"));
+const ToonFireball = React.lazy(() => import("./ToonFireball"));
 
 export const PrismaDesktopFeatures: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-  const isVisible = useInView(containerRef, { margin: "100px" });
+
 
   const line1Segments: TextSegment[] = [
     {
@@ -34,8 +36,6 @@ export const PrismaDesktopFeatures: React.FC = () => {
   const cardsData = [
     {
       type: "video",
-      videoUrl:
-        "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_133058_0504132a-0cf3-4450-a370-8ea3b05c95d4.mp4",
       title: "Tu lienzo interactivo.",
       subtitle: "Dirección de arte cinematográfica y shaders a medida.",
       tag: "INNOVACIÓN VISUAL // 3D",
@@ -96,7 +96,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
     <section className="min-h-screen bg-black py-28 md:py-40 px-4 md:px-8 relative select-none overflow-hidden" id="features">
       {/* 3D Tornado WebGL Vortex Background */}
       <div className="hidden md:block absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-90">
-        {isVisible && <TornadoVortex
+        <DeferredEffect><TornadoVortex
           background="transparent"
           topRadius={420}
           waistRadius={60}
@@ -107,13 +107,13 @@ export const PrismaDesktopFeatures: React.FC = () => {
           speed={12}
           direction="right"
           lineOptions={{
-            count: 240,
+            count: 120,
             color: "#DEDBC8",
             glow: 8,
           }}
           dots={true}
           dotOptions={{
-            count: 7500,
+            count: 2100,
             size: 14,
             color: "#E1E0CC",
             glow: 10,
@@ -134,7 +134,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
             radius: 80,
             strength: 15,
           }}
-        />}
+        /></DeferredEffect>
         {/* Deep edge gradients to seamlessly blend with top/bottom sections */}
         <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-[1]" />
         <div className="absolute bottom-0 left-0 right-0 h-52 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none z-[1]" />
@@ -174,8 +174,8 @@ export const PrismaDesktopFeatures: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.95, opacity: 0 }}
               transition={{
-                duration: 0.7,
-                delay: idx * 0.12,
+                duration: 0.4,
+                delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="h-full"
@@ -184,15 +184,13 @@ export const PrismaDesktopFeatures: React.FC = () => {
                 /* Card 1: Video background card */
                 <div className="relative h-full min-h-[420px] lg:min-h-0 rounded-3xl overflow-hidden group border border-white/10 hover:border-[#C2A88F]/40 transition-all duration-500 shadow-2xl flex flex-col justify-between p-5 sm:p-7">
                   <video
-                    autoPlay
                     loop
                     muted
                     playsInline
                     preload="none"
                     className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 group-hover:scale-105"
                   >
-                    <source src="/videos/features-card.mp4" type="video/mp4" />
-                    <source src={card.videoUrl} type="video/mp4" />
+                    <source src="/videos/service-loop.mp4" type="video/mp4" />
                   </video>
                   {/* Subtle dark gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20 z-[1]" />
@@ -224,11 +222,11 @@ export const PrismaDesktopFeatures: React.FC = () => {
                     {/* Optional ToonFireball energy core background for Card 02 (Agentes & IA) */}
                     {card.hasFireball && (
                       <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full pointer-events-none opacity-30 overflow-hidden z-0">
-                        {isVisible && <ToonFireball
+                        <DeferredEffect><ToonFireball
                           baseColor="#C2A88F"
                           accentColor="#DEDBC8"
                           speed={75}
-                        />}
+                        /></DeferredEffect>
                       </div>
                     )}
 
