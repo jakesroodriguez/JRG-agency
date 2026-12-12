@@ -1,3 +1,4 @@
+import AsciiBackdrop from "./AsciiBackdrop";
 import React from "react";
 import { MotionConfig } from "framer-motion";
 import PrismaDesktopHero from "./PrismaDesktopHero";
@@ -50,7 +51,8 @@ const LandingContent: React.FC = () => {
     .filter((sec) => sec.enabled);
 
   return (
-    <div className="prisma-scope min-h-screen bg-black text-[#E1E0CC] selection:bg-[#DEDBC8] selection:text-black relative pb-28 sm:pb-36">
+    <div className="prisma-scope isolate min-h-screen [&>section]:bg-transparent text-[#E1E0CC] selection:bg-[#DEDBC8] selection:text-black relative pb-28 sm:pb-36">
+      <AsciiBackdrop />
       <VideoVisibility />
 
       {/* LUXURY INTERACTIVE MICRO-INTERACTIONS */}

@@ -22,7 +22,7 @@ export const PrismaDesktopHero: React.FC<PrismaDesktopHeroProps> = ({
 
   return (
     <section className="h-svh w-full p-4 md:p-6 bg-black relative box-border select-none" id="hero">
-      <div className="relative w-full h-full rounded-2xl md:rounded-[2rem] overflow-hidden bg-black border border-white/5 shadow-2xl">
+      <div className="relative w-full h-full rounded-2xl md:rounded-[2rem] overflow-hidden mix-blend-screen border border-white/5 shadow-2xl">
         {/* Background video - with dynamic brightness and contrast */}
         <video
           poster="/images/intro-poster.webp"
@@ -44,6 +44,8 @@ export const PrismaDesktopHero: React.FC<PrismaDesktopHeroProps> = ({
           className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/85 pointer-events-none z-[2] transition-opacity duration-300"
           style={{ opacity: hero.overlayOpacity }}
         />
+
+        <div aria-hidden="true" className="hidden lg:block absolute inset-0 z-[3] pointer-events-none bg-[radial-gradient(ellipse_38%_45%_at_83%_66%,rgba(0,0,0,0.54),transparent)]" />
 
         {/* ========================================================
             1. MOBILE FREE POSITIONING (CANVA MODE)
