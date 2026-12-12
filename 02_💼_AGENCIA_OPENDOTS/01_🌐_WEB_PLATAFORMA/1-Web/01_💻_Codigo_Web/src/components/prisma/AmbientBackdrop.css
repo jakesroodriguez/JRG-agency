@@ -17,13 +17,13 @@
   top: -42vmax;
   left: -27vmax;
   background: radial-gradient(circle, rgba(151, 110, 75, .48), transparent 62%);
-  animation: ambient-drift-one 14s ease-in-out infinite alternate;
+  animation: ambient-drift-one 9s ease-in-out infinite alternate;
 }
 .ambient-backdrop__glow--two {
   bottom: -48vmax;
   right: -27vmax;
   background: radial-gradient(circle, rgba(194, 168, 143, .36), transparent 62%);
-  animation: ambient-drift-two 18s ease-in-out infinite alternate;
+  animation: ambient-drift-two 12s ease-in-out infinite alternate;
 }
 .ambient-backdrop__texture {
   position: absolute;
@@ -32,11 +32,20 @@
   background: repeating-linear-gradient(45deg, #c2a88f 0 1px, transparent 1px 5px);
 }
 @keyframes ambient-drift-one {
-  to { transform: translate(22vw, 25vh) scale(1.2); }
+  to { transform: translate(30vw, 32vh) scale(1.25); }
 }
 @keyframes ambient-drift-two {
-  to { transform: translate(-22vw, -25vh) scale(1.15); }
+  to { transform: translate(-30vw, -32vh) scale(1.2); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-backdrop__glow { animation: none; }
+}
+
+/* Keep the same backdrop visible between sections and through the footer. */
+.prisma-scope > footer {
+  background-color: transparent;
+}
+.prisma-scope > section:not(#hero) > div.absolute.inset-0 {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
 }
