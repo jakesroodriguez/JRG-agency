@@ -3,14 +3,15 @@
   .mobile-dock { width:calc(100% - 28px); max-width:440px; bottom:max(12px,env(safe-area-inset-bottom)); }
   .dock-desktop { display:none !important; }
   .dock-mobile { display:block; }
-  .dock-pill, .dock-menu {
+  .dock-menu {
     background:linear-gradient(145deg,rgba(94,94,96,.53),rgba(41,42,45,.68) 65%,rgba(75,70,69,.56));
     border:1px solid rgba(255,255,255,.25);
     box-shadow:inset 0 1px 2px #ffffff38,inset 0 -2px 3px #ffffff12,0 10px 24px #0008;
     -webkit-backdrop-filter:blur(16px) saturate(1.45);
     backdrop-filter:blur(16px) saturate(1.45);
   }
-  .dock-pill { display:grid; grid-template-columns:repeat(4,1fr); align-items:stretch; position:relative; isolation:isolate; border-radius:999px; padding:5px; height:68px; box-sizing:border-box; }
+  .dock-pill { display:grid; grid-template-columns:repeat(4,1fr); align-items:stretch; position:relative; isolation:isolate; border-radius:999px; padding:5px; height:68px; box-sizing:border-box; background:rgba(0,0,0,.24); }
+  .dock-liquid-filter { position:absolute; inset:0; z-index:-1; border-radius:inherit; background:rgba(9,9,11,.03); -webkit-backdrop-filter:blur(7px) saturate(1.5) brightness(1.1); backdrop-filter:blur(7px) saturate(1.5) brightness(1.1); box-shadow:inset 0 0 4px #fafafa80,0 0 1px #fff,0 10px 24px #0006; }
   .dock-indicator {
     position:absolute; z-index:-1; left:5px; top:5px; bottom:5px; width:calc((100% - 10px)/4); border-radius:999px;
     background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.08));

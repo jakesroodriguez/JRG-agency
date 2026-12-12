@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Zap, Bot, Layout, ArrowRight, House, Grid2X2, FolderOpen, MessageCircle } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import "./BottomServiceDock.css";
+import { getDisplacementFilter } from "./liquidGlass";
 
 interface BottomServiceDockProps {
   currentService?: "home" | "automatizaciones" | "chatbots" | "desarrollo-web" | "contacto";
@@ -11,8 +12,23 @@ interface BottomServiceDockProps {
 export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentService = "home" }) => {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const glass = useRef<HTMLDivElement>(null);
   const { pathname, hash } = useLocation();
   const active = pathname === "/contacto" ? 3 : pathname !== "/" ? 1 : hash === "#portfolio" ? 2 : 0;
+  useEffect(() => {
+    const element = glass.current;
+    if (!element || !CSS.supports("backdrop-filter", "url(#test)")) return;
+    const resize = () => {
+      const {width,height} = element.getBoundingClientRect();
+      if (!width || !height) return;
+      const filter = getDisplacementFilter({width:Math.round(width),height:Math.round(height),
+        radius:Math.round(height/2),depth:10,strength:60,chromaticAberration:2});
+      element.style.backdropFilter = `url("${filter}") brightness(1.1) saturate(1.5)`;
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     let last = window.scrollY;
     const scroll = () => {
@@ -69,6 +85,7 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
           </Link>)}
         </div>}
         <div className="dock-pill">
+          <div className="dock-liquid-filter" ref={glass} aria-hidden="true" />
           <span className="dock-indicator" style={{transform:`translateX(${(open ? 1 : active)*100}%)`}} />
           <Link to="/" className={`dock-tab ${!open && active===0 ? "is-active" : ""}`} onClick={() => setOpen(false)} aria-current={!open && active===0 ? "page" : undefined}><House/><span>Inicio</span></Link>
           <button type="button" className={`dock-tab ${open || active===1 ? "is-active" : ""}`} aria-expanded={open} aria-controls="dock-mobile-menu" onClick={() => setOpen(!open)}><Grid2X2/><span>Servicios</span></button>
