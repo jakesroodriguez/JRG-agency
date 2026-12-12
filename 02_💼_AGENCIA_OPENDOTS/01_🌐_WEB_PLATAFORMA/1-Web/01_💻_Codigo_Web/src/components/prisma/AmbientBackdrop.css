@@ -14,21 +14,21 @@
   will-change: transform;
 }
 .ambient-backdrop__glow--one {
-  top: -65vmax;
-  left: -48vmax;
-  background: radial-gradient(circle, rgba(151, 110, 75, .32), transparent 62%);
-  animation: ambient-drift-one 20s ease-in-out infinite alternate;
+  top: -42vmax;
+  left: -27vmax;
+  background: radial-gradient(circle, rgba(151, 110, 75, .48), transparent 62%);
+  animation: ambient-drift-one 14s ease-in-out infinite alternate;
 }
 .ambient-backdrop__glow--two {
-  bottom: -70vmax;
-  right: -48vmax;
-  background: radial-gradient(circle, rgba(194, 168, 143, .25), transparent 62%);
-  animation: ambient-drift-two 25s ease-in-out infinite alternate;
+  bottom: -48vmax;
+  right: -27vmax;
+  background: radial-gradient(circle, rgba(194, 168, 143, .36), transparent 62%);
+  animation: ambient-drift-two 18s ease-in-out infinite alternate;
 }
 .ambient-backdrop__texture {
   position: absolute;
   inset: 0;
-  opacity: .035;
+  opacity: .045;
   background: repeating-linear-gradient(45deg, #c2a88f 0 1px, transparent 1px 5px);
 }
 @keyframes ambient-drift-one {
