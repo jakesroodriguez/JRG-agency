@@ -2,10 +2,10 @@
   "name": "jrg-agency-root",
   "private": true,
   "scripts": {
-    "install": "npm --prefix \"1-Web/01_💻_Codigo_Web\" install",
-    "build": "npm --prefix \"1-Web/01_💻_Codigo_Web\" run build",
-    "dev": "npm --prefix \"1-Web/01_💻_Codigo_Web\" run dev",
-    "preview": "npm --prefix \"1-Web/01_💻_Codigo_Web\" run preview",
+    "install": "npm --prefix \"02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web\" install",
+    "build": "npm --prefix \"02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web\" run build",
+    "dev": "npm --prefix \"02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web\" run dev",
+    "preview": "npm --prefix \"02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web\" run preview",
     "orquestador": "npm --prefix \"5-Orquestador_Agentes_3D\" run dev",
     "orchestrator": "npm --prefix \"5-Orquestador_Agentes_3D\" run dev"
   }
