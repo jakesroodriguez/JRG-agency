@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Zap, Bot, Layout, ArrowRight } from "lucide-react";
 
@@ -7,6 +7,18 @@ interface BottomServiceDockProps {
 }
 
 export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentService = "home" }) => {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const scroll = () => {
+      const current = window.scrollY;
+      if (Math.abs(current - last) < 8) return;
+      setHidden(current > 180 && current > last);
+      last = current;
+    };
+    window.addEventListener("scroll", scroll, {passive:true});
+    return () => window.removeEventListener("scroll",scroll);
+  }, []);
   const services = [
     {
       id: "automatizaciones",
@@ -37,7 +49,7 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
   return (
     <nav
       aria-label="Navegación rápida de servicios"
-      className="fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none max-w-[96vw] sm:max-w-max"
+      className={`mobile-dock fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none max-w-[96vw] sm:max-w-max ${hidden ? "dock-hidden" : ""}`}
     >
       <div className="pointer-events-auto inline-flex items-center gap-1 sm:gap-2 p-1.5 pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 rounded-full bg-zinc-950/85 hover:bg-black border border-white/15 hover:border-[#C2A88F]/50 backdrop-blur-2xl transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]">
         {/* Brand Home Link */}

@@ -15,3 +15,21 @@
     transition-duration: .01ms !important;
   }
 }
+.process-mobile-controls { display:none; }
+.mobile-project-details summary { color:#c2a88f; cursor:pointer; padding: 8px 0 14px; font-size:12px; }
+@media (max-width: 639px) {
+  .prisma-scope section:not(#hero) { padding-top: 5rem; padding-bottom: 5rem; }
+  .prisma-scope section :is(.text-3xl,.text-4xl) { font-size: 1.65rem; line-height:1.13; }
+  .prisma-scope section :is(.text-xl,.text-2xl) { font-size:1.12rem; line-height:1.3; }
+  .prisma-scope .service-carousel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding: 2px 20px 14px 2px; margin-right:-16px; }
+  .service-carousel > * { flex:0 0 84%; scroll-snap-align:start; }
+  .service-carousel [class*="min-h-"] { min-height: 330px; }
+  .process-mobile-controls { display:flex; gap:8px; margin-bottom:18px; }
+  .process-mobile-controls button { flex:1; min-height:44px; border:1px solid #ffffff25; background:#1b1b1a; border-radius:18px; color:#e1e0cc; }
+  .process-mobile-controls button[aria-pressed=true] { background:#dedbc8; color:#111; }
+  .process-unselected { display:none; }
+  .mobile-dock { transition:transform .25s ease, opacity .25s ease; }
+  .mobile-dock.dock-hidden:not(:focus-within) { transform:translate(-50%, 130%); opacity:0; }
+  .prisma-scope .nfc-copy dl { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  .prisma-scope .nfc-copy dl div { flex-direction:column; gap:3px; }
+}

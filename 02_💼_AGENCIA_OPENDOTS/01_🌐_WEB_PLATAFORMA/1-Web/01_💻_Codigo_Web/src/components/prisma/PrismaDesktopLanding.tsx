@@ -13,6 +13,7 @@ import CinematicCursor from "./CinematicCursor";
 import BottomServiceDock from "./BottomServiceDock";
 import { LandingConfigProvider, useLandingConfig } from "../../context/LandingConfigContext";
 import "./glass.css";
+import VideoVisibility from "./VideoVisibility";
 
 const LandingContent: React.FC = () => {
   const { config } = useLandingConfig();
@@ -52,6 +53,7 @@ const LandingContent: React.FC = () => {
     <div className="prisma-scope min-h-screen bg-black text-[#E1E0CC] selection:bg-[#DEDBC8] selection:text-black relative pb-28 sm:pb-36">
       {/* 00. PRELOADER */}
       <PrismaDesktopPreloader />
+      <VideoVisibility />
 
       {/* LUXURY INTERACTIVE MICRO-INTERACTIONS */}
       <CinematicCursor />

@@ -166,7 +166,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
         {/* 4-Column Card Grid (Bento Architecture) */}
         <div
           ref={containerRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:h-[520px] items-stretch"
+          className="service-carousel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:h-[520px] items-stretch"
         >
           {cardsData.map((card, idx) => (
             <motion.div
@@ -259,7 +259,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
                       {/* Checklist items */}
                       <ul className="space-y-2.5">
                         {card.items?.map((item, itemIdx) => (
-                          <li key={itemIdx} className="flex items-start gap-2.5">
+                          <li key={itemIdx} className={`flex items-start gap-2.5 ${itemIdx > 1 ? "hidden sm:flex" : ""}`}>
                             <span className="mt-0.5 flex-shrink-0 text-[#C2A88F]">
                               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                             </span>

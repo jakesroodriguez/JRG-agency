@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { GitBranch, Compass, Palette, Code2, Rocket, ArrowRight, Check } from "lucide-react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
@@ -6,6 +6,7 @@ import TiltCard from "./TiltCard";
 import TaffyChain from "./TaffyChain";
 
 export const PrismaDesktopProcess: React.FC = () => {
+  const [activeStep, setActiveStep] = useState(0);
   const line1Segments: TextSegment[] = [
     {
       text: "De la primera idea",
@@ -108,17 +109,22 @@ export const PrismaDesktopProcess: React.FC = () => {
         </div>
 
         {/* 4-Column Pipeline Grid with lowered opacity to reveal the 3D chain underneath */}
+        <div className="process-mobile-controls" aria-label="Etapas del proyecto">
+          {steps.map((step, index) => <button key={step.step} type="button" aria-pressed={index === activeStep}
+            onClick={() => setActiveStep(index)}>{step.step}</button>)}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.div
+                className={idx === activeStep ? "process-selected" : "process-unselected"}
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.6, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="h-full"
+                data-process-card="true"
               >
                 <TiltCard maxTilt={5} glare={true} className="h-full">
                   <div className="bg-[#121212]/60 hover:bg-[#121212]/75 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-white/25 transition-all duration-300 shadow-2xl flex flex-col justify-between group relative overflow-hidden h-full">

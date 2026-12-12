@@ -332,6 +332,8 @@ export const PrismaDesktopPortfolio: React.FC = () => {
                     {currentProject.description}
                   </p>
 
+                  <details className="mobile-project-details">
+                  <summary>Ver detalles del proyecto</summary>
                   {/* Compact 3-col Metrics Grid */}
                   <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-black/60 border border-white/5 mb-3">
                     {currentProject.metrics.map((m, idx) => (
@@ -359,6 +361,7 @@ export const PrismaDesktopPortfolio: React.FC = () => {
                   </div>
 
                   {/* Action Buttons */}
+                  </details>
                   <div className="flex flex-col gap-2">
                     <a
                       href={currentProject.liveUrl}
