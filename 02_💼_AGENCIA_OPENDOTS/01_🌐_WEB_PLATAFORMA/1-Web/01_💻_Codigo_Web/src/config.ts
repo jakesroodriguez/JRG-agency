@@ -101,10 +101,10 @@ export const config = {
         {
             id: 5,
             title: "NFC Smart 3D Menu",
-            category: "Hardware 3D + Visor WebGL",
-            technologies: "Three.js, NFC NTAG213, Impresión 3D, WebGL",
-            image: "/images/nfc/nfc_hero_glass_stand.png",
-            description: "Discos físicos grabados en 3D con chip NFC integrado y visor web interactivo en tiempo real para cartas de hostelería.",
+            category: "Diseño de producto",
+            technologies: "NFC, impresión 3D bicolor, Blender",
+            image: "/images/nfc/estudio/portada.webp",
+            description: "Placa de mesa bilingüe de 70 mm con superficie lisa y alojamiento para una etiqueta NFC en el reverso.",
             link: "https://wa.me/34613448185?text=Hola%20Jakes,%20quiero%20conocer%20mas%20sobre%20el%20Menu%203D%20NFC"
         }
     ],

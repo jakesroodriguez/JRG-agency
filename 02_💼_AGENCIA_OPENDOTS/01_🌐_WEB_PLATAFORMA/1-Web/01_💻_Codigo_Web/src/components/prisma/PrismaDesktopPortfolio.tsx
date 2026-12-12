@@ -10,14 +10,12 @@ import {
   Eye,
   Globe,
   Box,
-  ShieldCheck,
-  Zap,
-  Camera,
 } from "lucide-react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
 import TiltCard from "./TiltCard";
 import sounds from "./soundEffects";
 import DitherReveal from "./DitherReveal";
+import NfcStudio from "./NfcStudio";
 
 interface ProjectItem {
   id: string;
@@ -34,22 +32,12 @@ interface ProjectItem {
   accentGlow: string;
 }
 
-interface NfcStudioShot {
-  id: string;
-  number: string;
-  title: string;
-  shortLabel: string;
-  badge: string;
-  focal: string;
-  description: string;
-  image: string;
-  image1x1?: string;
-}
 
 export const PrismaDesktopPortfolio: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<"web" | "hardware">("web");
+  const [activeCategory, setActiveCategory] = useState<"web" | "hardware">(
+    () => window.location.hash === "#portfolio-nfc" ? "hardware" : "web",
+  );
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-  const [activeShotIndex, setActiveShotIndex] = useState(0);
 
   const webProjects: ProjectItem[] = [
     {
@@ -130,68 +118,6 @@ export const PrismaDesktopPortfolio: React.FC = () => {
     },
   ];
 
-  const nfcStudioShots: NfcStudioShot[] = [
-    {
-      id: "hero-glass",
-      number: "01",
-      title: "Perspectiva Hero 3/4 · Soporte Cristal K9",
-      shortLabel: "Hero Cristal K9",
-      badge: "PEDESTAL ÓPTICO K9",
-      focal: "75mm · f/4.5",
-      description:
-        "Encuadre angular en escorzo mostrando la integración del disco NFC de porcelana blanca mate y relieve negro azabache sobre el soporte de cristal óptico K9 biselado con refracción translúcida en ciclorama blanco de estudio.",
-      image: "/images/nfc/nfc_hero_glass_stand_4_3.png",
-      image1x1: "/images/nfc/nfc_hero_glass_stand_1_1.png",
-    },
-    {
-      id: "macro-relief",
-      number: "02",
-      title: "Macro Táctil · Relieve y Chip Contactless",
-      shortLabel: "Macro Relieve",
-      badge: "RELIEVE BICAPA 0.5MM",
-      focal: "90mm · f/6.3",
-      description:
-        "Plano detalle ultra-cercano que destaca el grabado volumétrico bicapa de alta resolución en negro azabache sobre base blanca mate, la tipografía bilingüe y el tacto premium del polímero técnico antimanchas.",
-      image: "/images/nfc/nfc_macro_relief_4_3.png",
-      image1x1: "/images/nfc/nfc_macro_relief_1_1.png",
-    },
-    {
-      id: "frontal-pedestal",
-      number: "03",
-      title: "Frontal Arquitectónica · Pedestal Reflectante",
-      shortLabel: "Frontal Pedestal",
-      badge: "SIMETRÍA PURA",
-      focal: "70mm · f/5.0",
-      description:
-        "Composición frontal a nivel de ojos revelando el brillo especular de las aristas del cristal tallado y el contraste puro entre la base blanca mate y las letras en relieve negro.",
-      image: "/images/nfc/nfc_frontal_glass_pedestal_4_3.png",
-      image1x1: "/images/nfc/nfc_frontal_glass_pedestal_1_1.png",
-    },
-    {
-      id: "isometric-catalog",
-      number: "04",
-      title: "Isométrica Comercial · Ángulo 45° de Catálogo",
-      shortLabel: "Isométrica 45°",
-      badge: "VISTA EN MESA",
-      focal: "70mm · f/6.8",
-      description:
-        "Perspectiva de usuario real que simula cómo percibe el comensal la pieza bicolor blanco/negro sobre la mesa de la terraza o barra antes de acercar el teléfono móvil.",
-      image: "/images/nfc/nfc_flatlay_topdown_4_3.png",
-      image1x1: "/images/nfc/nfc_flatlay_topdown_1_1.png",
-    },
-    {
-      id: "gold-luxury",
-      number: "05",
-      title: "Edición Especial Champagne Gold · Alta Hostelería",
-      shortLabel: "Champagne Gold",
-      badge: "ORO CEPILLADO",
-      focal: "75mm · f/4.0",
-      description:
-        "Variante exclusiva combinando base blanca cerámica con relieve metalizado oro champán para restaurantes gastronómicos, vinotecas selectas y barras de autor.",
-      image: "/images/nfc/nfc_gold_luxury_edition_4_3.png",
-      image1x1: "/images/nfc/nfc_gold_luxury_edition_1_1.png",
-    },
-  ];
 
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
@@ -203,28 +129,14 @@ export const PrismaDesktopPortfolio: React.FC = () => {
     if (!touchStart) return;
     const touchEnd = e.changedTouches[0].clientX;
     const diff = touchStart - touchEnd;
-    if (diff > 50) {
-      // swipe left -> next
-      if (activeCategory === "web") {
-        setActiveProjectIndex((prev) => (prev + 1) % webProjects.length);
-      } else {
-        setActiveShotIndex((prev) => (prev + 1) % nfcStudioShots.length);
-      }
-      sounds.playSwoosh();
-    } else if (diff < -50) {
-      // swipe right -> prev
-      if (activeCategory === "web") {
-        setActiveProjectIndex((prev) => (prev === 0 ? webProjects.length - 1 : prev - 1));
-      } else {
-        setActiveShotIndex((prev) => (prev === 0 ? nfcStudioShots.length - 1 : prev - 1));
-      }
+    if (Math.abs(diff) > 50) {
+      setActiveProjectIndex((prev) => (prev + (diff > 0 ? 1 : -1) + webProjects.length) % webProjects.length);
       sounds.playSwoosh();
     }
     setTouchStart(null);
   };
 
   const currentProject = webProjects[activeProjectIndex];
-  const currentShot = nfcStudioShots[activeShotIndex];
 
   const handleSelectProject = (idx: number) => {
     if (idx !== activeProjectIndex) {
@@ -233,12 +145,6 @@ export const PrismaDesktopPortfolio: React.FC = () => {
     }
   };
 
-  const handleSelectShot = (idx: number) => {
-    if (idx !== activeShotIndex) {
-      sounds.playSwoosh();
-      setActiveShotIndex(idx);
-    }
-  };
 
   const handleSwitchCategory = (category: "web" | "hardware") => {
     if (category !== activeCategory) {
@@ -738,354 +644,7 @@ export const PrismaDesktopPortfolio: React.FC = () => {
         )}
 
         {/* ============================================================== */}
-        {/* VIEW B: HARDWARE 3D & PLACAS NFC (Studio Photoshoot)          */}
-        {/* ============================================================== */}
-        {/* ============================================================== */}
-        {/* MOBILE VIEW B: HARDWARE 3D & PLACAS NFC (MD:HIDDEN)            */}
-        {/* ============================================================== */}
-        {activeCategory === "hardware" && (
-          <div className="md:hidden" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-            {/* Quick Shot Switcher Pills */}
-            <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-zinc-950/90 border border-white/10 backdrop-blur-xl mb-4 overflow-x-auto no-scrollbar shadow-lg">
-              {nfcStudioShots.map((s, idx) => {
-                const isActive = idx === activeShotIndex;
-                return (
-                  <button
-                    key={s.id}
-                    onClick={() => handleSelectShot(idx)}
-                    className={`flex-1 min-w-[72px] py-2 px-2.5 rounded-xl text-[10px] font-mono tracking-tight font-medium transition-all duration-300 flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
-                      isActive
-                        ? "bg-[#DEDBC8] text-black font-bold shadow-[0_0_12px_rgba(222,219,200,0.35)] scale-[1.02]"
-                        : "text-zinc-400 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <span>{s.number}</span>
-                    <span className="truncate">{s.shortLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Mobile Hardware Card */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentShot.id}
-                initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-[#121212]/95 backdrop-blur-2xl rounded-3xl border border-white/15 overflow-hidden shadow-2xl p-4 flex flex-col gap-4"
-              >
-                {/* Clean Image Viewport */}
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-black">
-                  <img
-                    src={currentShot.image}
-                    alt={currentShot.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[#DEDBC8] font-bold">
-                      {currentShot.badge}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2.5 right-2.5">
-                    <span className="text-[10px] font-mono text-emerald-400 bg-black/80 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                      {currentShot.focal}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Details */}
-                <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[10px] font-mono font-bold tracking-widest text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      TOMA {currentShot.number} / {nfcStudioShots.length.toString().padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-bold tracking-tight text-[#E1E0CC] mb-1">
-                    {currentShot.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-gray-300 font-light mb-4">
-                    {currentShot.description}
-                  </p>
-
-                  <a
-                    href="#contact"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#DEDBC8] hover:bg-white text-black font-semibold text-xs transition-all shadow-lg cursor-pointer"
-                  >
-                    <span>Solicitar muestras o presupuesto NFC</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Stepper Navigation */}
-            <div className="flex items-center justify-between mt-3 px-1">
-              <button
-                onClick={() => {
-                  setActiveShotIndex((prev) => (prev === 0 ? nfcStudioShots.length - 1 : prev - 1));
-                  sounds.playSwoosh();
-                }}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-all cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 h-3.5 text-[#DEDBC8]" />
-                <span>Ant</span>
-              </button>
-
-              <div className="flex items-center gap-1.5">
-                {nfcStudioShots.map((_, dotIdx) => (
-                  <button
-                    key={dotIdx}
-                    onClick={() => handleSelectShot(dotIdx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      activeShotIndex === dotIdx
-                        ? "w-6 bg-[#DEDBC8]"
-                        : "w-1.5 bg-white/20 hover:bg-white/40"
-                    }`}
-                    aria-label={`Ir a la toma ${dotIdx + 1}`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={() => {
-                  setActiveShotIndex((prev) => (prev === nfcStudioShots.length - 1 ? 0 : prev + 1));
-                  sounds.playSwoosh();
-                }}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-all cursor-pointer"
-              >
-                <span>Sig</span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#DEDBC8]" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ============================================================== */}
-        {/* DESKTOP VIEW B: HARDWARE 3D (HIDDEN ON MOBILE)                */}
-        {/* ============================================================== */}
-        {activeCategory === "hardware" && (
-          <motion.div
-            key="hardware-category"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.4 }}
-            className="hidden md:block bg-[#121212] rounded-3xl border border-white/10 overflow-hidden shadow-2xl p-4 sm:p-8 md:p-12"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
-              {/* Left 5-6 Columns: Hardware Story & Specs */}
-              <div className="lg:col-span-5 flex flex-col justify-between h-full order-2 lg:order-1">
-                <div>
-                  {/* Status & Badge */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-xs font-mono font-bold tracking-widest text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      SESIÓN DE ESTUDIO · BLENDER 5.2
-                    </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.04] text-gray-300">
-                      SOPORTE CRISTAL K9
-                    </span>
-                  </div>
-
-                  {/* Title & Subtitle */}
-                  <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-2 text-[#E1E0CC]">
-                    Placas NFC Bicolor
-                  </h3>
-                  <div className="text-sm sm:text-base font-serif italic text-gray-400 mb-6">
-                    Hardware tangible para cartas digitales & branding en mesa
-                  </div>
-
-                  {/* Narrative */}
-                  <p className="text-xs sm:text-sm md:text-[15px] leading-relaxed text-gray-300 mb-6 font-light">
-                    Fusionamos fabricación aditiva de precisión en polímero bicapa con microchips contactless de grado industrial <strong className="text-white font-medium">NTAG213</strong> y pedestales mecanizados en <strong className="text-white font-medium">cristal óptico K9</strong>. El comensal solo aproxima su teléfono y accede al menú interactivo en menos de 0.2 segundos, sin instalar aplicaciones.
-                  </p>
-
-                  {/* Technical Specifications Matrix */}
-                  <div className="grid grid-cols-2 gap-3 mb-6 p-4 rounded-2xl bg-black/50 border border-white/5">
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-emerald-400 mt-0.5">
-                        <Zap className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#E1E0CC]">Chip NTAG213</div>
-                        <div className="text-[11px] text-gray-400 font-mono">Lectura en 0.2s sin batería</div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-[#DEDBC8] mt-0.5">
-                        <Box className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#E1E0CC]">Cristal Óptico K9</div>
-                        <div className="text-[11px] text-gray-400 font-mono">Soporte pesado biselado</div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-cyan-400 mt-0.5">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#E1E0CC]">Polímero Lavable</div>
-                        <div className="text-[11px] text-gray-400 font-mono">Resiste alcohol & agua</div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-amber-400 mt-0.5">
-                        <Camera className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#E1E0CC]">Relieve Táctil</div>
-                        <div className="text-[11px] text-gray-400 font-mono">0.5mm alta definición</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Active Shot Description */}
-                  <div className="mb-6 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="flex items-center justify-between text-xs font-mono text-gray-400 mb-1">
-                      <span className="text-[#DEDBC8] font-bold">{currentShot.title}</span>
-                      <span className="text-emerald-400">{currentShot.focal}</span>
-                    </div>
-                    <p className="text-xs text-gray-300 font-light">{currentShot.description}</p>
-                  </div>
-
-                  {/* CTAs */}
-                  <div className="flex flex-wrap items-center gap-4">
-                    <a
-                      href="https://wa.me/34613448185?text=Hola%20Jakes,%20quiero%20conocer%20mas%20y%20pedir%20presupuesto%20sobre%20las%20Placas%20NFC%20con%20soporte%20de%20cristal"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#DEDBC8] hover:bg-white text-black font-semibold text-sm transition-all duration-300 group shadow-lg"
-                    >
-                      <span>Pedir presupuesto / Muestra</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs sm:text-sm font-medium text-gray-300 transition-colors"
-                    >
-                      <span>Personalizar para mi negocio</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right 6-7 Columns: TiltCard Studio Render Showcase */}
-              <div className="lg:col-span-7 order-1 lg:order-2">
-                <TiltCard maxTilt={8} glare={true}>
-                  <div className="relative group rounded-2xl md:rounded-3xl overflow-hidden border border-white/15 bg-[#0a0a0a] shadow-2xl">
-                    {/* Studio Camera Monitor Topbar */}
-                    <div className="h-10 bg-[#141414] border-b border-white/10 px-4 flex items-center justify-between select-none">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-                        <span className="text-[11px] font-mono text-gray-300 font-semibold">
-                          CYCLES GPU OPTIX · BLENDER 5.2 · RATIO 4:3 (1920×1440)
-                        </span>
-                      </div>
-                      <div className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-[#DEDBC8]">
-                        FOTOGRAMA {currentShot.number} / {nfcStudioShots.length.toString().padStart(2, "0")} · {currentShot.focal}
-                      </div>
-                    </div>
-
-                    {/* Image Viewport */}
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#e8e8e8]">
-                      <AnimatePresence mode="wait">
-                        <motion.img
-                          key={currentShot.id}
-                          src={currentShot.image}
-                          alt={currentShot.title}
-                          initial={{ opacity: 0, scale: 0.98 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.98 }}
-                          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                          className="w-full h-full object-cover"
-                        />
-                      </AnimatePresence>
-
-                      {/* Floating Angle Badge */}
-                      <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                        <span className="text-[10px] font-mono px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[#DEDBC8] shadow-lg">
-                          {currentShot.badge}
-                        </span>
-                      </div>
-
-                      {/* Open Full Image Overlay */}
-                      <a
-                        href={currentShot.image}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="absolute bottom-4 right-4 z-10 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[11px] font-medium text-white flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-[#DEDBC8]" />
-                        <span>Ver foto en alta resolución</span>
-                      </a>
-                    </div>
-                  </div>
-                </TiltCard>
-              </div>
-            </div>
-
-            {/* Bottom 5-Shot Studio Selector Rail */}
-            <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
-              {nfcStudioShots.map((shot, idx) => {
-                const isActive = idx === activeShotIndex;
-                return (
-                  <button
-                    key={shot.id}
-                    onClick={() => handleSelectShot(idx)}
-                    className={`p-3 rounded-2xl text-left transition-all duration-300 cursor-pointer relative overflow-hidden flex items-center gap-3 ${
-                      isActive
-                        ? "bg-white/[0.08] border border-white/25 shadow-lg"
-                        : "bg-white/[0.02] border border-white/5 hover:bg-white/[0.05] hover:border-white/15"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeStudioRail"
-                        className="absolute inset-0 bg-gradient-to-r from-white/[0.08] to-transparent pointer-events-none"
-                      />
-                    )}
-                    <img
-                      src={shot.image}
-                      alt={shot.shortLabel}
-                      className="w-12 h-12 rounded-xl object-cover border border-white/10 flex-shrink-0 bg-white"
-                    />
-                    <div className="truncate">
-                      <div className="flex items-center justify-between mb-0.5">
-                        <span
-                          className={`text-[10px] font-mono font-bold ${
-                            isActive ? "text-[#DEDBC8]" : "text-gray-500"
-                          }`}
-                        >
-                          SHOT {shot.number}
-                        </span>
-                        {isActive && (
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                        )}
-                      </div>
-                      <div className="font-semibold text-xs text-[#E1E0CC] truncate">
-                        {shot.shortLabel}
-                      </div>
-                      <div className="text-[10px] text-gray-400 font-mono truncate">
-                        {shot.focal}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
+        {activeCategory === "hardware" && <NfcStudio />}
       </div>
     </section>
   );

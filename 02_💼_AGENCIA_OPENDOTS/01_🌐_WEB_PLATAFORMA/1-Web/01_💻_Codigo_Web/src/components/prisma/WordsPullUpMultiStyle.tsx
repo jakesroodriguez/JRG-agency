@@ -10,15 +10,18 @@ interface WordsPullUpMultiStyleProps {
   segments: TextSegment[];
   className?: string;
   delay?: number;
+  as?: "h2" | "div";
 }
 
 export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
   segments,
   className = "",
   delay = 0,
+  as = "div",
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLHeadingElement & HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-80px" });
+  const Tag = as;
 
   // Flatten all words across segments while preserving their corresponding className
   let globalWordCounter = 0;
@@ -36,9 +39,16 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
   });
 
   return (
-    <div
+    <Tag
       ref={containerRef}
-      className={`inline-flex flex-wrap justify-center items-baseline select-none ${className}`}
+      className={`inline-flex flex-wrap justify-center items-baseline select-none m-0 p-0 ${className}`}
+      style={{
+        fontSize: "inherit",
+        fontWeight: "inherit",
+        lineHeight: "inherit",
+        margin: 0,
+        padding: 0,
+      }}
     >
       {wordTokens.map((item) => (
         <span
@@ -59,7 +69,7 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
           </motion.span>
         </span>
       ))}
-    </div>
+    </Tag>
   );
 };
 

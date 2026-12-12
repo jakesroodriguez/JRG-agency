@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { Zap, Bot, Layout, ArrowRight } from "lucide-react";
 
 interface BottomServiceDockProps {
-  currentService: "automatizaciones" | "chatbots" | "desarrollo-web" | "contacto";
+  currentService?: "home" | "automatizaciones" | "chatbots" | "desarrollo-web" | "contacto";
 }
 
-export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentService }) => {
+export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentService = "home" }) => {
   const services = [
     {
       id: "automatizaciones",
