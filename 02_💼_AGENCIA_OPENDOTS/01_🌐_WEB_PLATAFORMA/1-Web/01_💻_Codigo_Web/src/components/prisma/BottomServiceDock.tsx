@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Zap, Bot, Layout, ArrowRight } from "lucide-react";
+import { Zap, Bot, Layout, ArrowRight, Menu, X } from "lucide-react";
+import "./BottomServiceDock.css";
 
 interface BottomServiceDockProps {
   currentService?: "home" | "automatizaciones" | "chatbots" | "desarrollo-web" | "contacto";
@@ -8,17 +9,24 @@ interface BottomServiceDockProps {
 
 export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentService = "home" }) => {
   const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
     const scroll = () => {
       const current = window.scrollY;
       if (Math.abs(current - last) < 8) return;
-      setHidden(current > 180 && current > last);
+      setHidden(!open && current > 180 && current > last);
       last = current;
     };
     window.addEventListener("scroll", scroll, {passive:true});
     return () => window.removeEventListener("scroll",scroll);
-  }, []);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown",close);
+    return () => window.removeEventListener("keydown",close);
+  }, [open]);
   const services = [
     {
       id: "automatizaciones",
@@ -51,7 +59,25 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
       aria-label="Navegación rápida de servicios"
       className={`mobile-dock fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none max-w-[96vw] sm:max-w-max ${hidden ? "dock-hidden" : ""}`}
     >
-      <div className="pointer-events-auto inline-flex items-center gap-1 sm:gap-2 p-1.5 pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 rounded-full bg-zinc-950/85 hover:bg-black border border-white/15 hover:border-[#C2A88F]/50 backdrop-blur-2xl transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]">
+      <div className="dock-mobile pointer-events-auto">
+        {open && <div id="dock-mobile-menu" className="dock-menu">
+          {services.map(service => <Link key={service.id} to={service.path} onClick={() => setOpen(false)}>
+            <span>{service.icon}{service.title}</span><ArrowRight size={17} />
+          </Link>)}
+        </div>}
+        <div className="dock-pill">
+          <Link to="/" className="dock-brand" aria-label="Ir al inicio" onClick={() => setOpen(false)}>
+            <img src="/logoJRG.png" alt="" /><span>JRG <b>AGENCY</b></span>
+          </Link>
+          <div className="dock-actions">
+            <button type="button" className="dock-menu-button" aria-expanded={open} aria-controls="dock-mobile-menu" aria-label={open ? "Cerrar menú de servicios" : "Abrir menú de servicios"} onClick={() => setOpen(!open)}>
+              {open ? <X size={20}/> : <Menu size={20}/>}
+            </button>
+            <Link to="/contacto" className="dock-contact" onClick={() => setOpen(false)}>Contacto <ArrowRight size={16}/></Link>
+          </div>
+        </div>
+      </div>
+      <div className="dock-desktop pointer-events-auto inline-flex items-center gap-1 sm:gap-2 p-1.5 pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 rounded-full bg-zinc-950/85 hover:bg-black border border-white/15 hover:border-[#C2A88F]/50 backdrop-blur-2xl transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]">
         {/* Brand Home Link */}
         <Link
           to="/"
