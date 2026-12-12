@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Zap, Bot, Layout, ArrowRight, Menu, X } from "lucide-react";
+import { Zap, Bot, Layout, ArrowRight, House, Grid2X2, FolderOpen, MessageCircle } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import "./BottomServiceDock.css";
 
 interface BottomServiceDockProps {
@@ -10,6 +11,8 @@ interface BottomServiceDockProps {
 export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentService = "home" }) => {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+  const active = pathname === "/contacto" ? 3 : pathname !== "/" ? 1 : hash === "#portfolio" ? 2 : 0;
   useEffect(() => {
     let last = window.scrollY;
     const scroll = () => {
@@ -66,15 +69,11 @@ export const BottomServiceDock: React.FC<BottomServiceDockProps> = ({ currentSer
           </Link>)}
         </div>}
         <div className="dock-pill">
-          <Link to="/" className="dock-brand" aria-label="Ir al inicio" onClick={() => setOpen(false)}>
-            <img src="/logoJRG.png" alt="" /><span>JRG <b>AGENCY</b></span>
-          </Link>
-          <div className="dock-actions">
-            <button type="button" className="dock-menu-button" aria-expanded={open} aria-controls="dock-mobile-menu" aria-label={open ? "Cerrar menú de servicios" : "Abrir menú de servicios"} onClick={() => setOpen(!open)}>
-              {open ? <X size={20}/> : <Menu size={20}/>}
-            </button>
-            <Link to="/contacto" className="dock-contact" onClick={() => setOpen(false)}>Contacto <ArrowRight size={16}/></Link>
-          </div>
+          <span className="dock-indicator" style={{transform:`translateX(${(open ? 1 : active)*100}%)`}} />
+          <Link to="/" className={`dock-tab ${!open && active===0 ? "is-active" : ""}`} onClick={() => setOpen(false)} aria-current={!open && active===0 ? "page" : undefined}><House/><span>Inicio</span></Link>
+          <button type="button" className={`dock-tab ${open || active===1 ? "is-active" : ""}`} aria-expanded={open} aria-controls="dock-mobile-menu" onClick={() => setOpen(!open)}><Grid2X2/><span>Servicios</span></button>
+          <a href="/#portfolio" className={`dock-tab ${!open && active===2 ? "is-active" : ""}`} onClick={() => setOpen(false)}><FolderOpen/><span>Proyectos</span></a>
+          <Link to="/contacto" className={`dock-tab ${!open && active===3 ? "is-active" : ""}`} onClick={() => setOpen(false)} aria-current={!open && active===3 ? "page" : undefined}><MessageCircle/><span>Contacto</span></Link>
         </div>
       </div>
       <div className="dock-desktop pointer-events-auto inline-flex items-center gap-1 sm:gap-2 p-1.5 pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 rounded-full bg-zinc-950/85 hover:bg-black border border-white/15 hover:border-[#C2A88F]/50 backdrop-blur-2xl transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]">
