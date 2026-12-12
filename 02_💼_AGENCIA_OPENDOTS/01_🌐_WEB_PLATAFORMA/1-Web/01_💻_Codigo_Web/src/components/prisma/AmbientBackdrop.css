@@ -4,7 +4,7 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: #000;
+  background: radial-gradient(ellipse at 50% 45%, rgba(216, 193, 159, .065), transparent 68%), #000;
 }
 .ambient-backdrop__glow {
   position: absolute;
@@ -48,4 +48,20 @@
 .prisma-scope > section:not(#hero) > div.absolute.inset-0 {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* The process section had opaque edge fades that interrupted the shared background. */
+.prisma-scope #process > .absolute.top-0.h-36,
+.prisma-scope #process > .absolute.bottom-0.h-36 {
+  display: none;
+}
+
+/* Warm, slightly opaque glass, following the lower navigation's finish. */
+.prisma-scope.prisma-scope section:not(#hero) :is(.rounded-3xl,.rounded-2xl)[class*="border"][class*="bg-"]:not(button):not(a):not(:has(video)):not(:has(.nfc-studio)) {
+  background-color: rgba(25, 24, 23, .86);
+  background-image: linear-gradient(145deg, rgba(235, 220, 199, .085), rgba(255,255,255,.012) 48%, transparent);
+  border-color: rgba(235, 222, 203, .20);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.20), inset 0 -1px 1px rgba(255,255,255,.035), 0 18px 48px rgba(0,0,0,.32);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
 }
