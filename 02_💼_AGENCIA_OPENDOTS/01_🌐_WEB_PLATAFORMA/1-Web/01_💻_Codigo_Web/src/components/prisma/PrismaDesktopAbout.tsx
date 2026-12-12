@@ -1,16 +1,25 @@
-import React, { useRef } from "react";
-import { useScroll } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 import WordsPullUpMultiStyle, { TextSegment } from "./WordsPullUpMultiStyle";
-import AnimatedLetter from "./AnimatedLetter";
 import DitherReveal from "./DitherReveal";
+import { getDisplacementFilter } from "./liquidGlass";
+import "./AboutGlass.css";
 
 export const PrismaDesktopAbout: React.FC = () => {
-  const paragraphRef = useRef<HTMLParagraphElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: paragraphRef,
-    offset: ["start 0.85", "end 0.25"],
-  });
+  const glassRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const glass = glassRef.current;
+    if (!glass || !CSS.supports("backdrop-filter", "url(#test)")) return;
+    const update = () => {
+      const {width, height} = glass.getBoundingClientRect();
+      if (!width || !height) return;
+      const filter = getDisplacementFilter({width:Math.round(width),height:Math.round(height),
+        radius:Math.min(32, Math.round(width/10)),depth:10,strength:48,chromaticAberration:2});
+      glass.style.backdropFilter = `url("${filter}") brightness(1.1) saturate(1.5)`;
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(glass);
+    return () => observer.disconnect();
+  }, []);
 
   const headingSegments: TextSegment[] = [
     {
@@ -33,12 +42,6 @@ export const PrismaDesktopAbout: React.FC = () => {
 
   const bodyText =
     "A lo largo de los últimos años he liderado el diseño y desarrollo de plataformas digitales interactivas, entornos 3D en tiempo real y sistemas de inteligencia artificial para marcas y proyectos de alta exigencia. Fusiono rigor de ingeniería de software con sensibilidad estética cinematográfica para crear experiencias que destacan y convierten.";
-
-  // Split into words so no word is ever broken across lines
-  const words = bodyText.split(" ");
-  const totalChars = bodyText.length;
-
-  let cumulativeCharCount = 0;
 
   return (
     <section className="bg-black py-20 md:py-32 px-4 md:px-6 relative select-none overflow-hidden" id="about">
@@ -63,7 +66,8 @@ export const PrismaDesktopAbout: React.FC = () => {
       </div>
 
       {/* Liquid Glass Main Window */}
-      <div className="max-w-5xl mx-auto bg-[#0a0a0a]/30 backdrop-blur-md rounded-2xl md:rounded-[2.5rem] p-5 sm:p-12 md:p-16 text-center border border-white/10 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden z-10">
+      <div className="about-glass max-w-5xl mx-auto text-center relative z-10">
+        <div ref={glassRef} className="about-glass-filter" aria-hidden="true" />
         {/* Subtle radial ambient glow inside card */}
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-white/[0.03] rounded-full blur-3xl pointer-events-none" />
 
@@ -88,39 +92,20 @@ export const PrismaDesktopAbout: React.FC = () => {
         </div>
 
         {/* Main heading with WordsPullUpMultiStyle */}
-        <div className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-3xl mx-auto leading-[1.08] sm:leading-[0.9] text-center relative z-10">
+        <div className="about-heading max-w-3xl mx-auto text-center relative z-10">
           <WordsPullUpMultiStyle segments={headingSegments} delay={0.1} />
         </div>
 
         {/* Body paragraph with word-grouped letter opacity scrub */}
         <p
-          ref={paragraphRef}
-          className="text-xs sm:text-sm md:text-base max-w-2xl mx-auto mt-10 md:mt-14 leading-relaxed font-light text-center relative z-10"
+          className="about-body max-w-2xl mx-auto font-light text-center relative z-10"
           style={{ color: "#DEDBC8" }}
         >
-          {words.map((word, wIdx) => {
-            const chars = Array.from(word);
-            const startCharIdx = cumulativeCharCount;
-            cumulativeCharCount += chars.length + 1; // +1 for the space
-
-            return (
-              <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em]">
-                {chars.map((char, cIdx) => (
-                  <AnimatedLetter
-                    key={cIdx}
-                    char={char}
-                    index={startCharIdx + cIdx}
-                    totalChars={totalChars}
-                    scrollYProgress={scrollYProgress}
-                  />
-                ))}
-              </span>
-            );
-          })}
+          {bodyText}
         </p>
 
         {/* Bottom stats pill row */}
-        <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/10 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-16 text-center sm:text-left relative z-10">
+        <div className="about-stats border-t border-white/10 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-16 text-center sm:text-left relative z-10">
           <div>
             <div className="text-base sm:text-2xl font-bold" style={{ color: "#E1E0CC" }}>
               +5 Años
