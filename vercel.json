@@ -2,6 +2,14 @@
   "buildCommand": "npm --prefix \"02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web\" run build",
   "outputDirectory": "02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web/dist",
   "installCommand": "npm --prefix \"02_💼_AGENCIA_OPENDOTS/01_🌐_WEB_PLATAFORMA/1-Web/01_💻_Codigo_Web\" install",
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+    ] }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

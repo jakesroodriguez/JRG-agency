@@ -12,6 +12,7 @@ import PrismaHarvestFooter from "./PrismaHarvestFooter";
 import CinematicCursor from "./CinematicCursor";
 import BottomServiceDock from "./BottomServiceDock";
 import { LandingConfigProvider, useLandingConfig } from "../../context/LandingConfigContext";
+import "./glass.css";
 
 const LandingContent: React.FC = () => {
   const { config } = useLandingConfig();

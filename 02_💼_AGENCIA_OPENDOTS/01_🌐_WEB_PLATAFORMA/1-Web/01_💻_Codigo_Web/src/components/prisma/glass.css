@@ -1,0 +1,17 @@
+.prisma-scope section:not(#hero) :is(.rounded-3xl,.rounded-2xl)[class*="border"][class*="bg-"]:not(button):not(a):not(:has(video)):not(:has(.nfc-studio)) {
+  border-color: rgba(222,219,200,.18);
+  background-color: rgba(27,27,26,.76);
+  background-image: linear-gradient(145deg, rgba(255,255,255,.045), transparent 58%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 18px 48px rgba(0,0,0,.24);
+}
+.prisma-scope section:not(#hero) :is(.rounded-3xl,.rounded-2xl)[class*="border"][class*="bg-"]:hover {
+  border-color: rgba(194,168,143,.38);
+}
+@media (prefers-reduced-motion: reduce) {
+  .prisma-scope *, .prisma-scope *::before, .prisma-scope *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

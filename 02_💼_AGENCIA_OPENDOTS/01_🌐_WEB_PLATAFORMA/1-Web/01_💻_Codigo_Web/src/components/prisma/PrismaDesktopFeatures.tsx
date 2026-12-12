@@ -11,6 +11,7 @@ import sounds from "./soundEffects";
 export const PrismaDesktopFeatures: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const isVisible = useInView(containerRef, { margin: "100px" });
 
   const line1Segments: TextSegment[] = [
     {
@@ -95,7 +96,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
     <section className="min-h-screen bg-black py-28 md:py-40 px-4 md:px-8 relative select-none overflow-hidden" id="features">
       {/* 3D Tornado WebGL Vortex Background */}
       <div className="hidden md:block absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-90">
-        <TornadoVortex
+        {isVisible && <TornadoVortex
           background="transparent"
           topRadius={420}
           waistRadius={60}
@@ -133,7 +134,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
             radius: 80,
             strength: 15,
           }}
-        />
+        />}
         {/* Deep edge gradients to seamlessly blend with top/bottom sections */}
         <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-[1]" />
         <div className="absolute bottom-0 left-0 right-0 h-52 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none z-[1]" />
@@ -187,7 +188,7 @@ export const PrismaDesktopFeatures: React.FC = () => {
                     loop
                     muted
                     playsInline
-                    preload="auto"
+                    preload="none"
                     className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 group-hover:scale-105"
                   >
                     <source src="/videos/features-card.mp4" type="video/mp4" />
@@ -223,11 +224,11 @@ export const PrismaDesktopFeatures: React.FC = () => {
                     {/* Optional ToonFireball energy core background for Card 02 (Agentes & IA) */}
                     {card.hasFireball && (
                       <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full pointer-events-none opacity-30 overflow-hidden z-0">
-                        <ToonFireball
+                        {isVisible && <ToonFireball
                           baseColor="#C2A88F"
                           accentColor="#DEDBC8"
                           speed={75}
-                        />
+                        />}
                       </div>
                     )}
 
