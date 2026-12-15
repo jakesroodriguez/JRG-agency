@@ -51,7 +51,7 @@ const LandingContent: React.FC = () => {
     .filter((sec) => sec.enabled);
 
   return (
-    <div className="prisma-scope isolate min-h-screen [&>section]:bg-transparent text-[#E1E0CC] selection:bg-[#DEDBC8] selection:text-black relative pb-28 sm:pb-36">
+    <div className="prisma-scope isolate min-h-screen [&>section:not(#hero)]:bg-transparent text-[#E1E0CC] selection:bg-[#DEDBC8] selection:text-black relative pb-28 sm:pb-36">
       <div className="ambient-backdrop" aria-hidden="true"><div className="ambient-backdrop__glow ambient-backdrop__glow--one" /><div className="ambient-backdrop__glow ambient-backdrop__glow--two" /><div className="ambient-backdrop__texture" /></div>
       <VideoVisibility />
 
